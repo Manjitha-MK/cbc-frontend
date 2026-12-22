@@ -13,10 +13,11 @@ export default function AdminOrdersPage() {
   useEffect(() => {
     const token = localStorage.getItem("token");
     if (!token) {
+      setLoading(false);
       return;
     }
     axios
-      .get(import.meta.env.VITE_BACKEND_URL + "/api/orders", {
+      .get(`${import.meta.env.VITE_BACKEND_URL}/api/orders`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -25,7 +26,7 @@ export default function AdminOrdersPage() {
         setOrders(res.data);
         setLoading(false);
       })
-      .catch((err) => {
+      .catch(() => {
         toast.error("Failed to fetch orders. Please try again.");
         setLoading(false);
       });
@@ -64,9 +65,7 @@ export default function AdminOrdersPage() {
 
     axios
       .put(
-        `${import.meta.env.VITE_BACKEND_URL}/api/orders/${
-          selectedOrder.orderId
-        }`,
+        `${import.meta.env.VITE_BACKEND_URL}/api/orders/${selectedOrder.orderId}`,
         { status: updateData.status, notes: updateData.notes },
         {
           headers: {
@@ -85,7 +84,7 @@ export default function AdminOrdersPage() {
         );
         closeModals();
       })
-      .catch((err) => {
+      .catch(() => {
         toast.error("Failed to update order. Please try again.");
       });
   };
@@ -145,12 +144,10 @@ export default function AdminOrdersPage() {
           <div className="w-full h-[500px] max-w-md p-4 overflow-y-scroll bg-white rounded-lg shadow-lg">
             <h2 className="mb-4 text-lg font-bold">Order Details</h2>
             <p>
-              <span className="font-semibold">Order ID:</span>{" "}
-              {selectedOrder.orderId}
+              <span className="font-semibold">Order ID:</span> {selectedOrder.orderId}
             </p>
             <p>
-              <span className="font-semibold">Status:</span>{" "}
-              {selectedOrder.status}
+              <span className="font-semibold">Status:</span> {selectedOrder.status}
             </p>
             <p>
               <span className="font-semibold">Date:</span>{" "}
@@ -160,16 +157,13 @@ export default function AdminOrdersPage() {
               <span className="font-semibold">Name:</span> {selectedOrder.name}
             </p>
             <p>
-              <span className="font-semibold">Address:</span>{" "}
-              {selectedOrder.address}
+              <span className="font-semibold">Address:</span> {selectedOrder.address}
             </p>
             <p>
-              <span className="font-semibold">Phone:</span>{" "}
-              {selectedOrder.phone}
+              <span className="font-semibold">Phone:</span> {selectedOrder.phone}
             </p>
             <p>
-              <span className="font-semibold">Notes:</span>{" "}
-              {selectedOrder.notes || "None"}
+              <span className="font-semibold">Notes:</span> {selectedOrder.notes || "None"}
             </p>
             <h3 className="mt-4 font-bold text-md">Ordered Items:</h3>
             <div className="pt-2 mt-2 border-t border-gray-200">
@@ -179,16 +173,13 @@ export default function AdminOrdersPage() {
                     <span className="font-semibold">Name:</span> {item.name}
                   </p>
                   <p>
-                    <span className="font-semibold">Price:</span> LKR{" "}
-                    {item.price.toFixed(2)}
+                    <span className="font-semibold">Price:</span> LKR {item.price.toFixed(2)}
                   </p>
                   <p>
-                    <span className="font-semibold">Quantity:</span>{" "}
-                    {item.quantity}
+                    <span className="font-semibold">Quantity:</span> {item.quantity}
                   </p>
                   <p>
-                    <span className="font-semibold">Subtotal:</span> LKR{" "}
-                    {(item.price * item.quantity).toFixed(2)}
+                    <span className="font-semibold">Subtotal:</span> LKR {(item.price * item.quantity).toFixed(2)}
                   </p>
                   <img
                     src={item.image}

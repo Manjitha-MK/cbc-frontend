@@ -2,7 +2,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import ProductNotFound from "./productNotFound";
-// import ImageSlider from "../components/imageSlider";
+import ImageSlider from "../components/imageSlider";
 import { addToCart } from "../Utils/cartFunction";
 import toast from "react-hot-toast";
 
@@ -70,9 +70,9 @@ export default function ProductOverview() {
               <span>{"LKR" + product.lastPrice}</span>
             </p>
           <div className="w-[100%] lg:h-full lg:w-[35%] border-[3px] bg-red-700">
-            {/* <ImageSlider images={product.images}/> */}
-            <h1>askas jskdjld</h1>
-            <h1>sdjisdjisjd</h1>
+            <ImageSlider images={product.images}/>
+            {/* <h1>askas jskdjld</h1>
+            <h1>sdjisdjisjd</h1> */}
           </div>
 
           <div className="h-full p-4 lg:w-[65%]">

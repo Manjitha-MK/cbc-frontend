@@ -63,7 +63,10 @@ export default function ProductPage() {
       {loadingStatus === "loaded" && products.length > 0 && (
         <div className="grid max-w-6xl gap-6 mx-auto sm:grid-cols-1 md:grid-cols-3 lg:grid-cols-4">
           {products.map((product) => (
-            <Productcard key={product._id || product.productId} product={product} />
+            <Productcard
+              key={product._id || product.productId}
+              product={product}
+            />
           ))}
         </div>
       )}
