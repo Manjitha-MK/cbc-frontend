@@ -12,6 +12,7 @@ import MyOrdersPage from "./orders";
 import Contact from "./contactPage";
 import Footerpage from "./footerPage";
 import About from "./about";
+import SignUpPage from "./signUpPage";
 
 const HomePage = () => {
   return (
@@ -26,6 +27,7 @@ const HomePage = () => {
           <Route path="/products" element={<ProductPage />} />
           <Route path="/about" element={<About/>} />
           <Route path="/login" element={<LoginPage />} />
+          {/* <Route path="/register" element={<SignUpPage />} /> */}
           <Route path="/cart" element={<Cart />} />
           <Route path="/productInfo/:id" element={<ProductOverview />} />
           <Route path="/shipping" element={<ShippingPage />} />

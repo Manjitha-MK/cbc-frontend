@@ -1,147 +1,432 @@
-// At the top of the file
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
+
 import "swiper/css";
+
+import {
+  FaLeaf,
+  FaHeart,
+  FaStar,
+  FaArrowRight,
+  FaQuoteLeft,
+  FaSpa,
+  FaGem,
+} from "react-icons/fa";
 
 import banner from "../assets/images/aboutbanner.jpg";
 import team1 from "../assets/images/homepage2.avif";
 import team2 from "../assets/images/homepage3.jpg";
 import team3 from "../assets/images/homepage4.avif";
 
+const teamMembers = [
+  {
+    image: team1,
+    name: "Dr. Nadeesha Perera",
+    role: "Lead Dermatologist",
+    description:
+      "With over 10 years of experience in clinical dermatology, Dr. Nadeesha leads our skincare treatments with a perfect blend of science and compassion. She ensures every client receives a customized solution.",
+  },
+  {
+    image: team2,
+    name: "Shanali Fernando",
+    role: "Beauty Consultant",
+    description:
+      "Shanali specializes in beauty consultations and product recommendations. Her passion for skincare helps our clients discover the right products and feel confident in their beauty journey.",
+  },
+  {
+    image: team3,
+    name: "Kalum Jayasuriya",
+    role: "Operations Manager",
+    description:
+      "Kalum manages our clinic operations across Colombo and Kandy. His dedication to customer experience and quality assurance keeps Crystal Beauty running smoothly.",
+  },
+];
+
 export default function About() {
   return (
-    <div className="w-full min-h-screen">
-      {/* ✅ Banner Section */}
-      <div className="relative h-[50vh] md:h-[60vh] lg:h-[80vh] w-full mx-auto max-w-screen-2xl">
+    <main className="w-full overflow-hidden bg-[#F8F3EF] text-[#3D302C]">
+
+      {/* ================= HERO SECTION ================= */}
+      <section className="relative mx-auto h-[65vh] min-h-[450px] max-h-[750px] w-full overflow-hidden lg:h-[78vh]">
+
         <img
           src={banner}
-          alt="About Us Banner"
-          className="object-cover w-full h-full rounded-lg"
+          alt="Crystal Beauty skincare"
+          className="absolute inset-0 object-cover w-full h-full"
         />
-        <div className="absolute inset-0 flex items-center justify-center px-6 text-4xl font-bold text-center text-orange-200 bg-black bg-opacity-30">
-          <div className="max-w-3xl p-10 shadow-lg bg-gradient-to-r from-black/10 via-black/20 to-black/30 rounded-2xl backdrop-blur-sm">
-            <p className="text-xl font-semibold leading-relaxed tracking-wide text-orange-300 md:text-3xl drop-shadow-lg">
-              With a passion for premium skincare,{" "}
-              <span className="relative inline-block font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-300 via-orange-400 to-yellow-300">
-                <span className="absolute bottom-0 left-0 w-full h-1 bg-orange-400 rounded-full"></span>
-                CRISTAL BEAUTY
-              </span>{" "}
-              provides high-end treatments and products designed to rejuvenate
-              and enhance your natural beauty — because you deserve nothing
-              less.
+
+        <div className="absolute inset-0 bg-gradient-to-r from-[#211713]/75 via-[#211713]/35 to-transparent" />
+
+        <div className="relative z-10 flex items-center h-full px-6 mx-auto max-w-7xl sm:px-10 lg:px-16">
+
+          <div className="max-w-2xl">
+
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.4em] text-[#E8C9B4] sm:text-sm">
+              The Art of Natural Beauty
             </p>
+
+            <h1 className="text-4xl font-light leading-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+              Beauty begins
+              <br />
+              with <span className="font-serif italic text-[#E8C9B4]">care.</span>
+            </h1>
+
+            <div className="my-7 h-[2px] w-20 bg-[#C6A47D]" />
+
+            <p className="max-w-xl text-sm leading-8 text-white/85 sm:text-base">
+              At Crystal Beauty, we believe skincare is more than a routine.
+              It is a moment of self-care, confidence, and appreciation for
+              your natural beauty.
+            </p>
+
+            <a
+              href="#our-story"
+              className="mt-8 inline-flex items-center gap-3 border border-[#E8C9B4] px-7 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition duration-300 hover:bg-[#E8C9B4] hover:text-[#3D302C]"
+            >
+              Discover Our Story
+              <FaArrowRight />
+            </a>
+
           </div>
         </div>
-      </div>
 
-      {/* ✅ About Text Section */}
-      <div className="w-full px-4 py-12 mx-auto text-center max-w-screen-2xl">
-        <h2 className="text-3xl font-bold text-gray-800 md:text-4xl">
-          WHO WE ARE
-        </h2>
-        <p className="max-w-3xl mx-auto mt-4 text-base text-gray-700">
-          At Cristal Beauty, we believe true beauty comes from confidence and
-          care. Our expert dermatologists and beauty consultants provide
-          personalized skincare solutions using premium products and proven
-          methods. With branches in Colombo and Kandy, we aim to make glowing,
-          healthy skin accessible to everyone.
-        </p>
-      </div>
+        <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-[#B88978] via-[#E8DAD2] to-[#9A765F]" />
+      </section>
 
-      {/* ✅ Mission & Vision Section */}
-      <div className="w-full px-4 py-12 mx-auto bg-pink-50 max-w-screen-2xl">
-        <div className="grid gap-10 md:grid-cols-2">
-          <div className="p-6 bg-white rounded-lg shadow">
-            <h3 className="text-xl font-semibold text-[#be843d] mb-2">
-              OUR MISSION
-            </h3>
-            <p className="text-gray-700">
-              To enhance the natural beauty of our clients through innovative
-              skincare treatments, quality products, and professional expertise.
-            </p>
-          </div>
-          <div className="p-6 bg-white rounded-lg shadow">
-            <h3 className="text-xl font-semibold text-[#be843d] mb-2">
-              OUR VISION
-            </h3>
-            <p className="text-gray-700">
-              To be the most trusted skincare brand in Sri Lanka, known for our
-              integrity, effectiveness, and commitment to beauty and wellness.
-            </p>
+
+      {/* ================= BRAND INTRODUCTION ================= */}
+      <section
+        id="our-story"
+        className="grid items-center gap-12 px-6 py-20 mx-auto max-w-7xl sm:px-10 lg:grid-cols-2 lg:gap-20 lg:px-16 lg:py-28"
+      >
+
+        <div>
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[#B88978]">
+            Welcome to Crystal Beauty
+          </p>
+
+          <h2 className="text-3xl font-light leading-snug sm:text-4xl lg:text-5xl">
+            A little care.
+            <br />
+            A little confidence.
+            <br />
+            <span className="font-serif italic text-[#B88978]">
+              A beautiful you.
+            </span>
+          </h2>
+
+          <div className="my-7 h-[2px] w-16 bg-[#C6A47D]" />
+
+          <p className="text-sm leading-8 text-[#806B62] sm:text-base">
+            At Crystal Beauty, we believe true beauty comes from confidence
+            and care. Our team of beauty professionals is passionate about
+            helping you discover skincare solutions that suit your needs.
+          </p>
+
+          <p className="mt-5 text-sm leading-8 text-[#806B62] sm:text-base">
+            Through premium products, personalized consultations, and a
+            commitment to quality, we aim to make healthy, glowing skin
+            accessible to everyone. With branches in Colombo and Kandy,
+            we bring beauty and care closer to you.
+          </p>
+
+          <div className="flex items-center gap-4 mt-8">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E8DAD2] text-[#9A765F]">
+              <FaHeart size={19} />
+            </div>
+
+            <div>
+              <p className="font-serif text-lg italic text-[#9A765F]">
+                Beauty with purpose
+              </p>
+              <p className="text-xs text-[#9A8176]">
+                Confidence in every detail
+              </p>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* ✅ Swiper Carousel Team Section */}
-      <div className="w-full px-4 py-12 mx-auto max-w-screen-2xl">
-        <h2 className="mb-6 text-2xl font-bold text-center text-gray-800">
-          MEET OUR TEAM
-        </h2>
-        <Swiper
-          spaceBetween={30}
-          slidesPerView={1}
-          loop={true}
-          autoplay={{ delay: 2000 }}
-          modules={[Autoplay]}
-        >
-          <SwiperSlide>
-            <div className="flex flex-col items-center justify-center gap-4 py-10 bg-white rounded-lg shadow">
-              <img
-                src={team1}
-                alt="Dr. Nadeesha Perera"
-                className="object-cover w-40 h-40 rounded-full"
-              />
-              <h4 className="text-lg font-semibold text-[#be843d]">
-                Dr. Nadeesha Perera
-              </h4>
-              <p className="max-w-md text-sm text-center text-gray-600">
-                With over 10 years of experience in clinical dermatology, Dr.
-                Nadeesha leads our skincare treatments with a perfect blend of
-                science and compassion. She ensures every client receives a
-                customized and effective solution for their skin concerns.
-              </p>
-            </div>
-          </SwiperSlide>
+        <div className="relative w-full max-w-lg mx-auto">
 
-          <SwiperSlide>
-            <div className="flex flex-col items-center justify-center gap-4 py-10 bg-white rounded-lg shadow">
-              <img
-                src={team2}
-                alt="Shanali Fernando"
-                className="object-cover w-40 h-40 rounded-full"
-              />
-              <h4 className="text-lg font-semibold text-[#be843d]">
-                Shanali Fernando
-              </h4>
-              <p className="max-w-md text-sm text-center text-gray-600">
-                Shanali specializes in beauty consultations and product
-                recommendations. Her passion for skincare and deep product
-                knowledge ensures our clients feel confident and cared for with
-                the right regimen.
-              </p>
-            </div>
-          </SwiperSlide>
+          <div className="absolute -right-4 -top-4 h-full w-full rounded-2xl border border-[#C6A47D]/50 sm:-right-6 sm:-top-6" />
 
-          <SwiperSlide>
-            <div className="flex flex-col items-center justify-center gap-4 py-10 bg-white rounded-lg shadow">
-              <img
-                src={team3}
-                alt="Kalum Jayasuriya"
-                className="object-cover w-40 h-40 rounded-full"
-              />
-              <h4 className="text-lg font-semibold text-[#be843d]">
-                Kalum Jayasuriya
-              </h4>
-              <p className="max-w-md text-sm text-center text-gray-600">
-                Kalum manages our clinic operations across Colombo and Kandy.
-                His dedication to customer experience and quality assurance
-                keeps Cristal Beauty running smoothly and professionally every
-                day.
+          <img
+            src={banner}
+            alt="Crystal Beauty experience"
+            className="relative z-10 h-[350px] w-full rounded-2xl object-cover shadow-xl sm:h-[480px]"
+          />
+
+          <div className="absolute z-20 px-6 py-5 bg-white shadow-lg -bottom-6 -left-3 rounded-xl sm:-left-8">
+            <p className="font-serif text-2xl italic text-[#B88978]">
+              Your beauty,
+            </p>
+            <p className="text-xs uppercase tracking-[0.2em] text-[#806B62]">
+              Our passion
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* ================= VALUES SECTION ================= */}
+      <section className="bg-[#EFE4DE] px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
+
+        <div className="mx-auto max-w-7xl">
+
+          <div className="text-center mb-14">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-[#B88978]">
+              What We Believe
+            </p>
+
+            <h2 className="text-3xl font-light text-[#3D302C] sm:text-4xl">
+              Our Purpose & Direction
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#806B62]">
+              Everything we do is guided by our commitment to quality,
+              confidence, and the beauty of self-care.
+            </p>
+          </div>
+
+          <div className="grid gap-7 md:grid-cols-2">
+
+            {/* Mission */}
+            <div className="p-8 transition duration-500 bg-white border shadow-sm group rounded-2xl border-white/70 hover:-translate-y-2 hover:shadow-xl sm:p-10">
+
+              <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-full bg-[#F8F3EF] text-[#B88978] transition group-hover:bg-[#B88978] group-hover:text-white">
+                <FaLeaf size={23} />
+              </div>
+
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-[#B88978]">
+                Our Mission
               </p>
+
+              <h3 className="mb-5 font-serif text-3xl text-[#3D302C]">
+                Care that makes a difference.
+              </h3>
+
+              <p className="text-sm leading-8 text-[#806B62]">
+                To enhance the natural beauty of our clients through
+                innovative skincare treatments, quality products, and
+                professional expertise. We aim to make every beauty
+                experience personal, comfortable, and meaningful.
+              </p>
+
+              <div className="mt-8 h-[2px] w-12 bg-[#C6A47D] transition-all duration-500 group-hover:w-24" />
+
             </div>
-          </SwiperSlide>
-        </Swiper>
-      </div>
-    </div>
+
+            {/* Vision */}
+            <div className="p-8 transition duration-500 bg-white border shadow-sm group rounded-2xl border-white/70 hover:-translate-y-2 hover:shadow-xl sm:p-10">
+
+              <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-full bg-[#F8F3EF] text-[#B88978] transition group-hover:bg-[#B88978] group-hover:text-white">
+                <FaGem size={23} />
+              </div>
+
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-[#B88978]">
+                Our Vision
+              </p>
+
+              <h3 className="mb-5 font-serif text-3xl text-[#3D302C]">
+                Beauty you can trust.
+              </h3>
+
+              <p className="text-sm leading-8 text-[#806B62]">
+                To be one of the most trusted skincare and beauty brands
+                in Sri Lanka, recognized for our integrity, quality,
+                customer care, and commitment to helping people feel
+                confident in their natural beauty.
+              </p>
+
+              <div className="mt-8 h-[2px] w-12 bg-[#C6A47D] transition-all duration-500 group-hover:w-24" />
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      {/* ================= OUR VALUES ================= */}
+      <section className="px-6 py-20 bg-white sm:px-10 lg:px-16">
+
+        <div className="mx-auto max-w-7xl">
+
+          <div className="text-center mb-14">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-[#B88978]">
+              The Crystal Beauty Difference
+            </p>
+
+            <h2 className="text-3xl font-light sm:text-4xl">
+              The values behind our beauty
+            </h2>
+          </div>
+
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+
+            {[
+              {
+                icon: <FaHeart />,
+                title: "Personal Care",
+                text: "Every customer deserves attention, understanding, and personalized care.",
+              },
+              {
+                icon: <FaStar />,
+                title: "Quality First",
+                text: "We focus on quality products and carefully selected beauty solutions.",
+              },
+              {
+                icon: <FaLeaf />,
+                title: "Natural Beauty",
+                text: "We celebrate individuality and encourage confidence in your natural beauty.",
+              },
+              {
+                icon: <FaSpa />,
+                title: "Wellness",
+                text: "We believe self-care should be an enjoyable and uplifting experience.",
+              },
+            ].map((value, index) => (
+              <div key={index} className="text-center">
+
+                <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#F8F3EF] text-2xl text-[#B88978]">
+                  {value.icon}
+                </div>
+
+                <h3 className="mb-3 font-serif text-xl text-[#3D302C]">
+                  {value.title}
+                </h3>
+
+                <p className="text-sm leading-7 text-[#806B62]">
+                  {value.text}
+                </p>
+
+              </div>
+            ))}
+
+          </div>
+        </div>
+      </section>
+
+
+      {/* ================= TEAM SECTION ================= */}
+      <section className="bg-[#F8F3EF] px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
+
+        <div className="mx-auto max-w-7xl">
+
+          <div className="text-center mb-14">
+
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-[#B88978]">
+              The People Behind the Care
+            </p>
+
+            <h2 className="text-3xl font-light text-[#3D302C] sm:text-4xl">
+              Meet Our Team
+            </h2>
+
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#806B62]">
+              Dedicated professionals who bring knowledge, passion,
+              and care to every Crystal Beauty experience.
+            </p>
+
+            <div className="mx-auto mt-6 h-[2px] w-16 bg-[#C6A47D]" />
+
+          </div>
+
+          <Swiper
+            modules={[Autoplay]}
+            spaceBetween={25}
+            slidesPerView={1}
+            loop={true}
+            autoplay={{
+              delay: 3500,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            }}
+            breakpoints={{
+              640: {
+                slidesPerView: 2,
+              },
+              1024: {
+                slidesPerView: 3,
+              },
+            }}
+          >
+
+            {teamMembers.map((member, index) => (
+              <SwiperSlide key={index} className="h-auto pb-5">
+
+                <div className="group h-full overflow-hidden rounded-2xl border border-[#E8DAD2] bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-xl">
+
+                  <div className="relative h-[300px] overflow-hidden sm:h-[320px]">
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="object-cover w-full h-full transition duration-700 group-hover:scale-105"
+                    />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#3D302C]/30 to-transparent opacity-60" />
+                  </div>
+
+                  <div className="text-center p-7">
+
+                    <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.25em] text-[#B88978]">
+                      {member.role}
+                    </p>
+
+                    <h3 className="font-serif text-xl text-[#3D302C]">
+                      {member.name}
+                    </h3>
+
+                    <div className="mx-auto my-4 h-[2px] w-10 bg-[#C6A47D]" />
+
+                    <p className="text-sm leading-7 text-[#806B62]">
+                      {member.description}
+                    </p>
+
+                  </div>
+                </div>
+
+              </SwiperSlide>
+            ))}
+
+          </Swiper>
+        </div>
+      </section>
+
+
+      {/* ================= FINAL BRAND MESSAGE ================= */}
+      <section className="relative overflow-hidden bg-[#3D302C] px-6 py-20 text-center sm:px-10 lg:py-28">
+
+        <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full border border-[#C6A47D]/20" />
+        <div className="absolute -bottom-32 -right-20 h-96 w-96 rounded-full border border-[#C6A47D]/20" />
+
+        <div className="relative z-10 max-w-3xl mx-auto">
+
+          <FaQuoteLeft className="mx-auto mb-7 text-3xl text-[#C6A47D]" />
+
+          <p className="font-serif text-3xl font-light leading-relaxed text-white sm:text-4xl lg:text-5xl">
+            "Feel beautiful.
+            <span className="italic text-[#E8C9B4]">
+              {" "}Feel confident.
+            </span>
+            Be yourself."
+          </p>
+
+          <p className="max-w-lg mx-auto text-sm leading-7 mt-7 text-white/65">
+            Your beauty journey deserves care, quality, and attention.
+            Let Crystal Beauty be part of it.
+          </p>
+
+          <div className="mx-auto mt-9 h-[2px] w-16 bg-[#C6A47D]" />
+
+          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.35em] text-[#E8C9B4]">
+            CRYSTAL BEAUTY
+          </p>
+
+        </div>
+      </section>
+
+    </main>
   );
 }

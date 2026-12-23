@@ -15,6 +15,7 @@
     "axios": "^1.7.9",
     "flowbite-react": "^0.10.2",
     "lucide-react": "^0.516.0",
+    "prop-types": "^15.8.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-hot-toast": "^2.4.1",
