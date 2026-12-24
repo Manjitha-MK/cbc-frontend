@@ -18,7 +18,7 @@ export default function Home() {
 
   useEffect(() => {
     axios
-      .get(`${import.meta.env.VITE_BACKEND_URL}/api/products`)
+      .get(`${import.meta.env.VITE_BACKEND_URL}/api/products/latest`)
       .then((res) => {
         setProducts(res.data.products || []);
         setLoadingStatus("loaded");
@@ -258,8 +258,8 @@ export default function Home() {
         </div>
 
         {loadingStatus === "loaded" && products.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {products.slice(0, 8).map((product) => (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3">
+            {products.map((product) => (
               <Productcard
                 key={product._id}
                 product={product}
