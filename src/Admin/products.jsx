@@ -86,7 +86,7 @@ export default function Products() {
   );
 
   const lowStock = products.filter(
-    (product) => Number(product.stock) <= 5
+    (product) => Number(product.stock) <= 10
   ).length;
 
   return (
@@ -267,17 +267,17 @@ export default function Products() {
                     </td>
 
                     <td className="px-6 py-4 text-sm font-bold text-[#9A765F]">
-                      ${Number(product.price).toFixed(2)}
+                      RS{Number(product.price).toFixed(2)}
                     </td>
 
                     <td className="px-6 py-4 text-sm text-[#A38B80] line-through">
-                      ${Number(product.lastPrice).toFixed(2)}
+                      RS{Number(product.lastPrice).toFixed(2)}
                     </td>
 
                     <td className="px-6 py-4">
                       <span
                         className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                          Number(product.stock) <= 5
+                          Number(product.stock) <= 10
                             ? "bg-[#F9E8E3] text-[#B66C59]"
                             : "bg-[#EDF3EA] text-[#718765]"
                         }`}

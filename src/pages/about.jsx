@@ -14,9 +14,9 @@ import {
 } from "react-icons/fa";
 
 import banner from "../assets/images/aboutbanner.jpg";
-import team1 from "../assets/images/homepage2.avif";
-import team2 from "../assets/images/homepage3.jpg";
-import team3 from "../assets/images/homepage4.avif";
+import team1 from "../assets/images/nadeesha.jpeg";
+import team2 from "../assets/images/shanali.jpeg";
+import team3 from "../assets/images/Kelum.jpg";
 
 const teamMembers = [
   {
