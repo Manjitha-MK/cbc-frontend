@@ -162,7 +162,7 @@ export default function Contact() {
                       Email Us
                     </h3>
                     <p className="mt-2 text-sm text-[#D6C9C2]">
-                      hello@crystalbeauty.com
+                      manjitharulezz123@gmail.com
                     </p>
                   </div>
                 </div>

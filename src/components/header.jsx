@@ -67,8 +67,8 @@ export default function Header() {
           <Link to="/" className="flex items-center gap-3 shrink-0 group">
 
             <div className="relative w-12 h-12 rounded-full bg-[#3D302C] flex items-center justify-center border border-[#C6A58F] group-hover:scale-105 transition-transform duration-300">
-              <span className="font-serif text-3xl text-[#D6B59F]">
-                C
+              <span className="font-serif text-xl text-[#D6B59F]">
+                MK
               </span>
             </div>
 

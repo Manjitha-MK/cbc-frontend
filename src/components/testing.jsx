@@ -23,9 +23,9 @@ export default function Testing() {
   }
 
   return (
-    <div className="h-64 gap-3 w-72 relative flex justify-center items-center border border-black">
+    <div className="relative flex items-center justify-center h-64 gap-3 border border-black w-72">
       <button
-        className="w-20 text-4xl h-20 rounded-full bg-red-400 cursor-pointer"
+        className="w-20 h-20 text-4xl bg-red-400 rounded-full cursor-pointer"
         onClick={decrement}
       >
         -
@@ -33,7 +33,7 @@ export default function Testing() {
       <span className="text-4xl">{count}</span>
 
       <button
-        className="w-20 h-20 text-4xl rounded-full bg-red-400 cursor-pointer"
+        className="w-20 h-20 text-4xl bg-red-400 rounded-full cursor-pointer"
         onClick={increment}
       >
         +
@@ -41,7 +41,7 @@ export default function Testing() {
       <span className="absolute top-0">{name}</span>
       <div className="absolute bottom-0 space-x-2">
         <button
-          className="bg-blue-500 text-white font-semibold py-2 px-4 rounded hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+          className="px-4 py-2 font-semibold text-white bg-blue-500 rounded hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
           onClick={() => {
             nameChange("Students");
           }}
@@ -49,7 +49,7 @@ export default function Testing() {
           Student
         </button>
         <button
-          className="bg-blue-500 text-white font-semibold py-2 px-4 rounded hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+          className="px-4 py-2 font-semibold text-white bg-blue-500 rounded hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
           onClick={() => {
             nameChange("Teachers");
           }}
@@ -57,7 +57,7 @@ export default function Testing() {
           Teachers
         </button>
         <button
-          className="bg-blue-500 text-white font-semibold py-2 px-4 rounded hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+          className="px-4 py-2 font-semibold text-white bg-blue-500 rounded hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
           onClick={() => {
             nameChange("Admins");
           }}
